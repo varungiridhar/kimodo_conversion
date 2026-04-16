@@ -1,0 +1,79 @@
+---------------------------------------
+Begin Slurm Prolog: Apr-14-2026 13:00:28
+Job ID:    6514735
+User ID:   vgiridhar6
+Account:   gts-agarg35
+Job name:  SlurmPythonExample
+Partition: gpu-rtx6000
+QOS:       embers
+---------------------------------------
+
+CommandNotFoundError: Your shell has not been properly configured to use 'conda deactivate'.
+To initialize your shell, run
+
+    $ conda init <SHELL_NAME>
+
+Currently supported shells are:
+  - bash
+  - fish
+  - tcsh
+  - xonsh
+  - zsh
+  - powershell
+
+See 'conda init --help' for more information and options.
+
+IMPORTANT: You may need to close and restart your shell after running 'conda init'.
+
+
+=== Two-handed box pickup pipeline (SMPLX model) ===
+Node: atl1-1-03-007-5-0.pace.gatech.edu
+GPU 0: Quadro RTX 6000 (UUID: GPU-f2593213-7b89-da47-b6d1-86ecba96f7af)
+Prompt: a person walks forward squats down to pick up a box
+Output: /storage/home/hcoda1/6/vgiridhar6/forks/humanoid/external/kimodo/large/twohand_box
+=====================================================
+
+>>> Step 1/3: text-to-motion (reference)
+Using device: cuda:0
+Traceback (most recent call last):
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 244, in snapshot_download
+    repo_info = api.repo_info(repo_id=repo_id, repo_type=repo_type, revision=revision)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 3454, in repo_info
+    return method(
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/hf_api.py", line 3145, in model_info
+    r = get_session().get(path, headers=headers, timeout=timeout, params=params)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/httpx/_client.py", line 1053, in get
+    return self.request(
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/httpx/_client.py", line 977, in _send_handling_redirects
+    hook(request)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/utils/_http.py", line 224, in hf_request_event_hook
+    raise OfflineModeIsEnabled(
+huggingface_hub.errors.OfflineModeIsEnabled: Cannot reach https://huggingface.co/api/models/nvidia/Kimodo-SMPLX-RP-v1/revision/main: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/bin/kimodo_gen", line 6, in <module>
+    sys.exit(main())
+  File "/storage/home/hcoda1/6/vgiridhar6/forks/humanoid/external/kimodo/kimodo/scripts/generate.py", line 273, in main
+    model, resolved_model = load_model(
+  File "/storage/home/hcoda1/6/vgiridhar6/forks/humanoid/external/kimodo/kimodo/model/load_model.py", line 175, in load_model
+    model_path = _resolve_hf_model_path(modelname)
+  File "/storage/home/hcoda1/6/vgiridhar6/forks/humanoid/external/kimodo/kimodo/model/load_model.py", line 46, in _resolve_hf_model_path
+    snapshot_dir = snapshot_download(repo_id=repo_id)  # will check online no matter what
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/utils/_validators.py", line 88, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/storage/project/r-agarg35-0/vgiridhar6/.conda/envs/kimodo/lib/python3.10/site-packages/huggingface_hub/_snapshot_download.py", line 316, in snapshot_download
+    raise LocalEntryNotFoundError(
+huggingface_hub.errors.LocalEntryNotFoundError: Cannot find an appropriate cached snapshot folder for the specified revision on the local disk and outgoing traffic has been disabled. To enable repo look-ups and downloads online, set 'HF_HUB_OFFLINE=0' as environment variable.
+srun: error: atl1-1-03-007-5-0: task 0: Exited with exit code 1
